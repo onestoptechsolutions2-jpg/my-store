@@ -51,10 +51,15 @@ services:
     volumes:
       - medusa_uploads:/app/apps/backend/uploads
 
-  storefront:
+storefront:
     build:
       context: .
       dockerfile: ./apps/storefront/Dockerfile
+      args:
+        NEXT_PUBLIC_MEDUSA_BACKEND_URL: ${BACKEND_PUBLIC_URL}
+        NEXT_PUBLIC_BASE_URL: ${STOREFRONT_PUBLIC_URL}
+        NEXT_PUBLIC_DEFAULT_REGION: us
+        NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${MEDUSA_PUBLISHABLE_KEY}
     restart: unless-stopped
     depends_on:
       - backend
